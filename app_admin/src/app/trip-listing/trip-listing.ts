@@ -1,12 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TripCard } from '../trip-card/trip-card';
-import { trips } from '../data/trips';
-
 import { TripData } from '../services/trip-data';
 import { Trip } from '../models/trip';
-
 import { Router } from '@angular/router';
+import { Authentication } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-listing',
@@ -19,27 +17,42 @@ import { Router } from '@angular/router';
 
 export class TripListing implements OnInit {
 
-  //trips: Array<any> = trips;
-
-  trips!: Trip[];
+  trips: Trip[] = [];
   message: string = '';
 
   constructor(
     private tripData: TripData,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef,  // fix the render issue
+    private authentication: Authentication
   ) {
     console.log('trip-listing constructor');
   }
 
+  public isLoggedIn() 
+  { 
+    return this.authentication.isLoggedIn(); 
+  }
+  
   public addTrip(): void {
     this.router.navigate(['add-trip']);
+  }
+
+  public deleteTrip(tripCode: string): void {
+    if (this.isLoggedIn()) {
+      this.tripData.deleteTrip(tripCode).subscribe(() => {
+        console.log('Trip code ' + tripCode + ' successfully deleted.');
+        this.getStuff();
+      })
+    }
   }
 
   private getStuff(): void {
     this.tripData.getTrips()
       .subscribe({ 
-        next: (value: any) => { 
+        next: (value: Trip[]) => { 
           this.trips = value;
+          this.cdr.detectChanges();  // fix render issue
           if(value.length > 0) 
           {
             this.message = 'There are ' + value.length + ' trips available.';
