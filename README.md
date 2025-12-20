@@ -3,10 +3,10 @@ CS-465 Full Stack Development with MEAN
 
 # Architecture
 Compare and contrast the types of frontend development you used in your full stack project, including Express HTML, JavaScript, and the single-page application (SPA).
-Throughout the full stack project, the frontend was developed utilizing Express HTML, JavaScript, and single-page application (SPA). The express HTML provided a server side rendering using handlebars which allowed better performance and SEO. JavaScript brings logic to the application by making button clicks functional. SPA works alongside JavaScript to create a dynamic render for changing content without the need of a full page reload. Together they can build a functional RESTful API for displaying data. 
+  Throughout the full stack project, the frontend was developed utilizing Express HTML, JavaScript, and single-page application (SPA). The express HTML provided a server side rendering using handlebars which allowed better performance and SEO. JavaScript brings logic to the application by making button clicks functional. SPA works alongside JavaScript to create a dynamic render for changing content without the need of a full page reload. Together they can build a functional RESTful API for displaying data. 
 
 Why did the backend use a NoSQL MongoDB database?
-MongoDB is a great choice because of its flexible schema. MongoDB stores data using JSON files, which is good for adaptability during development stage. It is designed to scale across multiple servers, handling massive data movement. 
+  MongoDB is a great choice because of its flexible schema. MongoDB stores data using JSON files, which is good for adaptability during development stage. It is designed to scale across multiple servers, handling massive data movement. 
 
 # Functionality
 How is JSON different from Javascript and how does JSON tie together the frontend and backend development pieces?
